@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AutoBattler.Cards</name>
+    </assembly>
+    <members>
+        <member name="T:AutoBattler.Cards.Abilities.AbilityBase">
+            <summary>базовый класс для способностей. по умолчанию ничего не меняет, каждая способность переопределяет нужный метод</summary>
+        </member>
+        <member name="P:AutoBattler.Cards.Abilities.AbilityBase.Value">
+            <summary>число способности из cards.json</summary>
+        </member>
+        <member name="T:AutoBattler.Cards.Abilities.AbilityFactory">
+            <summary>создаёт способность по строке из JSON (armor, thorns и т.д.)</summary>
+        </member>
+        <member name="M:AutoBattler.Cards.Abilities.AbilityFactory.IsKnown(System.String)">
+            <summary>проверяет, существует ли такая способность</summary>
+        </member>
+        <member name="M:AutoBattler.Cards.Abilities.AbilityFactory.Create(AutoBattler.Contracts.AbilityData)">
+            <summary>создаёт способность по данным карты</summary>
+        </member>
+        <member name="T:AutoBattler.Cards.Abilities.AmbushAbility">
+            <summary>засада: добавляет Value урона по цели с полным здоровьем</summary>
+        </member>
+        <member name="T:AutoBattler.Cards.Abilities.ArmorAbility">
+            <summary>броня: уменьшает входящий урон на Value, но оставляет минимум 1 урона</summary>
+        </member>
+        <member name="T:AutoBattler.Cards.Abilities.SniperAbility">
+            <summary>снайпер: добавляет Value урона по цели, у которой осталось половина здоровья или меньше</summary>
+        </member>
+        <member name="T:AutoBattler.Cards.Abilities.SplashAbility">
+            <summary>всплеск: после атаки бьёт следующего живого врага на урон, равный Value</summary>
+        </member>
+        <member name="T:AutoBattler.Cards.Abilities.ThornsAbility">
+            <summary>шипы: если владелец выжил после удара, наносит атакующему урон, равный Value</summary>
+        </member>
+        <member name="T:AutoBattler.Cards.Deck">
+            <summary>колода игрока, карт не больше чем вместимость</summary>
+        </member>
+        <member name="T:AutoBattler.Cards.DeckFactory">
+            <summary>создаёт колоды, в том числе из списка id для загрузки сохранения</summary>
+        </member>
+        <member name="T:AutoBattler.Cards.LevelProvider">
+            <summary>читает уровни из levels.json и проверяет их</summary>
+        </member>
+        <member name="M:AutoBattler.Cards.LevelProvider.LoadFromFile(System.String,AutoBattler.Contracts.ICardProvider)">
+            <summary>читает уровни из файла</summary>
+        </member>
+        <member name="M:AutoBattler.Cards.LevelProvider.FromJson(System.String,AutoBattler.Contracts.ICardProvider)">
+            <summary>читает уровни из текста json</summary>
+        </member>
+        <member name="M:AutoBattler.Cards.LevelProvider.GetAll">
+            <summary>возвращает все уровни только для чтения</summary>
+        </member>
+        <member name="M:AutoBattler.Cards.LevelProvider.GetFirst">
+            <summary>возвращает первый уровень</summary>
+        </member>
+        <member name="M:AutoBattler.Cards.LevelProvider.GetById(System.Int32)">
+            <summary>ищет уровень по ID</summary>
+        </member>
+        <member name="M:AutoBattler.Cards.LevelProvider.GetNext(System.Int32)">
+            <summary>возвращает следующий уровень или null, если текущий последний</summary>
+        </member>
+        <member name="T:AutoBattler.Cards.Selection.ConsoleSquadSelector">
+            <summary>выбор отряда в консоли. команды: номер карты, r1 (убрать), d (готово). русские у и г тоже работают</summary>
+        </member>
+        <member name="T:AutoBattler.Cards.Unit">
+            <summary>боец в бою. здоровье меняется только через TakeDamage</summary>
+        </member>
+        <member name="M:AutoBattler.Cards.Unit.TakeDamage(System.Int32)">
+            <summary>наносит бойцу урон и возвращает фактически снятое здоровье</summary>
+        </member>
+        <member name="M:AutoBattler.Cards.Unit.ToSnapshot">
+            <summary>создаёт снимок текущего состояния бойца</summary>
+        </member>
+        <member name="T:AutoBattler.Cards.UnitFactory">
+            <summary>делает бойцов из карт</summary>
+        </member>
+        <member name="M:AutoBattler.Cards.UnitFactory.Create(AutoBattler.Contracts.Card)">
+            <summary>создаёт бойца из карты</summary>
+        </member>
+    </members>
+</doc>

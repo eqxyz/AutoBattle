@@ -1,0 +1,14 @@
+{
+  "cards": [
+    { "id": "warrior", "name": "Воин", "health": 100, "damage": 20,
+      "ability": { "type": "armor",  "value": 5 } },
+    { "id": "archer",  "name": "Лучник",  "health": 60,  "damage": 30,
+      "ability": { "type": "sniper", "value": 15 } },
+    { "id": "mage",    "name": "Маг",    "health": 70,  "damage": 40,
+      "ability": { "type": "splash", "value": 10 } },
+    { "id": "tank",    "name": "Танк",    "health": 180, "damage": 10,
+      "ability": { "type": "thorns", "value": 5 } },
+    { "id": "rogue",   "name": "Разбойник",   "health": 55,  "damage": 35,
+      "ability": { "type": "ambush", "value": 20 } }
+  ]
+}

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.23" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AutoBattler.Contracts\AutoBattler.Contracts.csproj" />
+    <ProjectReference Include="..\AutoBattler.Game\AutoBattler.Game.csproj" />
+  </ItemGroup>
+
+  <!-- Cards: если он лежит рядом в src/, подключаем как обычный проект -->
+  <ItemGroup Condition="Exists('..\AutoBattler.Cards\AutoBattler.Cards.csproj')">
+    <ProjectReference Include="..\AutoBattler.Cards\AutoBattler.Cards.csproj" />
+  </ItemGroup>
+
+  <!--
+    Иначе Cards лежит в AutoBTest/src (там у него своя копия Contracts, и две одноимённые
+    сборки Contracts ломают запуск), поэтому подключаем его исходники напрямую.
+  -->
+  <ItemGroup Condition="!Exists('..\AutoBattler.Cards\AutoBattler.Cards.csproj')">
+    <Compile Include="..\..\AutoBTest\src\AutoBattler.Cards\**\*.cs"
+             Exclude="..\..\AutoBTest\src\AutoBattler.Cards\bin\**;..\..\AutoBTest\src\AutoBattler.Cards\obj\**" />
+  </ItemGroup>
+
+</Project>

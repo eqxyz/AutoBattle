@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AutoBattler.Gui</name>
+    </assembly>
+    <members>
+        <member name="T:AutoBattler.Gui.GuiBattleRenderer">
+            <summary>
+            Показ боя в окне (вместо BattleConsoleRenderer). Вызывается из потока игры,
+            сам ничего не считает: передаёт данные окну и делает паузы, чтобы бой можно было разглядеть.
+            </summary>
+        </member>
+        <member name="T:AutoBattler.Gui.GuiSquadSelector">
+            <summary>
+            Выбор отряда в окне (вместо ConsoleSquadSelector). Вызывается из потока игры:
+            показывает экран выбора и ждёт, пока игрок нажмёт «Готово».
+            </summary>
+        </member>
+        <member name="T:AutoBattler.Gui.MainWindow">
+            <summary>Единственное окно игры. Показывает три экрана меню, выбор отряда, бой </summary>
+        </member>
+        <member name="M:AutoBattler.Gui.MainWindow.RunGame(AutoBattler.Game.GameManager)">
+            <summary>
+            GameManager.Run играет игру «в один заход» и сам ждёт ответов, поэтому запускаем его в фоновом
+            потоке. Когда ему нужен выбор игрока, GuiSquadSelector/AskContinue останавливают этот поток
+            до клика, а окно в это время спокойно работает в своём потоке.
+            </summary>
+        </member>
+        <member name="M:AutoBattler.Gui.MainWindow.ShowSelect(System.String,AutoBattler.Contracts.IDeck,System.Collections.Generic.IReadOnlyList{AutoBattler.Contracts.Card},System.Threading.ManualResetEventSlim)">
+            <summary>Показывает выбор отряда. Когда игрок нажмёт «Готово», будет вызван done.Set().</summary>
+        </member>
+        <member name="M:AutoBattler.Gui.MainWindow.AddUnitRow(Avalonia.Controls.StackPanel,AutoBattler.Contracts.UnitSnapshot,AutoBattler.Contracts.BattleSide)">
+            <summary>Боец на поле: сверху здоровье, ниже полоска, затем модель (эмодзи) и название.</summary>
+        </member>
+        <member name="M:AutoBattler.Gui.MainWindow.IconFor(System.String)">
+            <summary>Модельки бойцов: эмодзи по названию карты (названия берутся из cards.json).</summary>
+        </member>
+        <member name="M:AutoBattler.Gui.MainWindow.ResetHighlights">
+            <summary>Убирает подсветку и «выпад» у всех бойцов.</summary>
+        </member>
+        <member name="M:AutoBattler.Gui.MainWindow.ShowAttackStart(AutoBattler.Contracts.AttackEvent)">
+            <summary>Фаза 1: атакующий выбегает к врагу, цель подсвечивается. Здоровье ещё не меняется.</summary>
+        </member>
+        <member name="M:AutoBattler.Gui.MainWindow.ShowAttackHit(AutoBattler.Contracts.AttackEvent)">
+            <summary>Фаза 2: удар. Цель теряет здоровье, над ней «−урон», атакующий возвращается.</summary>
+        </member>
+        <member name="P:AutoBattler.Gui.MainWindow.Fast">
+            <summary>Галочка «Быстро»: читается из потока игры, поэтому хранится в поле.</summary>
+        </member>
+        <member name="M:AutoBattler.Gui.MainWindow.AskContinue">
+            <summary>Вызывается из потока игры. Ждёт клика и возвращает true, если играем дальше.</summary>
+        </member>
+        <member name="M:AutoBattler.Gui.MainWindow.InitializeComponent(System.Boolean)">
+            <summary>
+            Wires up the controls and optionally loads XAML markup and attaches dev tools (if Avalonia.Diagnostics package is referenced).
+            </summary>
+            <param name="loadXaml">Should the XAML be loaded into the component.</param>
+        </member>
+    </members>
+</doc>

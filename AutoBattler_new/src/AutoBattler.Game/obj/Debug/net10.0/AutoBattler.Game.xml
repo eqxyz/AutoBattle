@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AutoBattler.Game</name>
+    </assembly>
+    <members>
+        <member name="T:AutoBattler.Game.BattleService">
+            <summary>проводит бой, бойцы бьют по очереди, цель: первый живой враг</summary>
+        </member>
+        <member name="T:AutoBattler.Game.GameManager">
+            <summary>Ведёт игру по уровням: выбор отрядов, бой, штраф, сохранение. Правила лежат в <see cref="T:AutoBattler.Game.GameRules"/>.</summary>
+        </member>
+        <member name="P:AutoBattler.Game.GameManager.Players">
+            <summary>Игроки.</summary>
+        </member>
+        <member name="P:AutoBattler.Game.GameManager.NextLevel">
+            <summary>Следующий уровень (null, если игра закончена).</summary>
+        </member>
+        <member name="M:AutoBattler.Game.GameManager.StartNew(System.String,System.String)">
+            <summary>Новая игра с первого уровня.</summary>
+        </member>
+        <member name="M:AutoBattler.Game.GameManager.Resume">
+            <summary>Продолжает игру из сохранения.</summary>
+            <exception cref="T:AutoBattler.Contracts.SaveDataException">Сохранение повреждено или не подходит.</exception>
+        </member>
+        <member name="M:AutoBattler.Game.GameManager.Run(System.Func{System.Boolean})">
+            <summary>Играет уровни до конца. Если continueAfterLevel вернёт false, ставит игру на паузу.</summary>
+            <returns>Итог игры или null, если пауза.</returns>
+        </member>
+        <member name="T:AutoBattler.Game.GameRules">
+            <summary>правила игры: штраф проигравшему, конец игры, победитель</summary>
+        </member>
+        <member name="M:AutoBattler.Game.GameRules.CalculatePenalty(AutoBattler.Contracts.BattleResult,AutoBattler.Contracts.LevelInfo)">
+            <summary>штраф проигравшему: выжившие победителя X урон за бойца</summary>
+        </member>
+        <member name="M:AutoBattler.Game.GameRules.IsGameOver(AutoBattler.Game.Player,AutoBattler.Game.Player,AutoBattler.Contracts.LevelInfo)">
+            <summary>игра закончена, если кто-то погиб или уровни кончились</summary>
+        </member>
+        <member name="M:AutoBattler.Game.GameRules.DetermineOutcome(AutoBattler.Game.Player,AutoBattler.Game.Player)">
+            <summary>определяет победителя, при равном здоровье ничья</summary>
+        </member>
+        <member name="T:AutoBattler.Game.GameSaveMapper">
+            <summary>переводит игроков в данные сохранения и обратно</summary>
+        </member>
+        <member name="M:AutoBattler.Game.GameSaveMapper.ToSave(System.Collections.Generic.IEnumerable{AutoBattler.Game.Player},System.Int32,System.DateTime)">
+            <summary>собирает сохранение из игроков</summary>
+        </member>
+        <member name="M:AutoBattler.Game.GameSaveMapper.ToPlayerSave(AutoBattler.Game.Player)">
+            <summary>данные одного игрока для сохранения</summary>
+        </member>
+        <member name="M:AutoBattler.Game.GameSaveMapper.ToPlayer(AutoBattler.Contracts.PlayerSave,AutoBattler.Contracts.IDeckFactory)">
+            <summary>восстанавливает игрока из сохранения</summary>
+            <exception cref="T:System.ArgumentException">Неверные данные.</exception>
+        </member>
+        <member name="T:AutoBattler.Game.Player">
+            <summary>игрок- имя, здоровье и колода</summary>
+        </member>
+        <member name="M:AutoBattler.Game.Player.TakeDamage(System.Int32)">
+            <summary>отнимает здоровье, не ниже 0</summary>
+            <returns>сколько реально потеряно</returns>
+        </member>
+        <member name="M:AutoBattler.Game.Player.ToStatus">
+            <summary>имя и здоровье для экрана</summary>
+        </member>
+        <member name="T:AutoBattler.Game.Rendering.BattleConsoleRenderer">
+            <summary>печатает игру в консоль</summary>
+        </member>
+        <member name="T:AutoBattler.Game.SaveService">
+            <summary>сохраняет игру в JSON, сначала пишет во временный файл, потом заменяет основной</summary>
+        </member>
+    </members>
+</doc>

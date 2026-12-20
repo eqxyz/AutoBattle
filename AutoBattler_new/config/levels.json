@@ -1,0 +1,10 @@
+{
+  "levels": [
+    { "id": 1, "name": "Тренировочная площадка", "squadSize": 2, "startingHealth": 30, "damagePerSurvivor": 5,
+      "availableCardIds": ["warrior", "archer", "tank"] },
+    { "id": 2, "name": "Лес", "squadSize": 3, "startingHealth": 30, "damagePerSurvivor": 5,
+      "availableCardIds": [] },
+    { "id": 3, "name": "Замок", "squadSize": 4, "startingHealth": 30, "damagePerSurvivor": 8,
+      "availableCardIds": [] }
+  ]
+}

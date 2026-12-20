@@ -1,0 +1,244 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AutoBattler.Contracts</name>
+    </assembly>
+    <members>
+        <member name="T:AutoBattler.Contracts.ConfigurationException">
+            <summary>Ошибка в cards.json или levels.json.</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.SaveDataException">
+            <summary>Ошибка при загрузке сохранения.</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.GameSave">
+            <summary>Данные для файла сохранения.</summary>
+        </member>
+        <member name="F:AutoBattler.Contracts.GameSave.CurrentVersion">
+            <summary>Версия формата сохранения.</summary>
+        </member>
+        <member name="P:AutoBattler.Contracts.GameSave.NextLevelId">
+            <summary>Id уровня, с которого продолжим.</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.PlayerSave">
+            <summary>Сохранение одного игрока.</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.IAbility">
+            <summary>Способность бойца, сама ничего не меняет, только возвращает значения и применяет их <see cref="T:AutoBattler.Contracts.IBattleService"/></summary>
+        </member>
+        <member name="P:AutoBattler.Contracts.IAbility.Description">
+            <summary>Описание для игрока</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IAbility.ModifyOutgoingDamage(AutoBattler.Contracts.IUnit,AutoBattler.Contracts.IUnit,System.Int32)">
+            <summary>меняет урон, который наносит владелец</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IAbility.ModifyIncomingDamage(AutoBattler.Contracts.IUnit,AutoBattler.Contracts.IUnit,System.Int32)">
+            <summary>меняет урон, который получает владелец</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IAbility.OnAttack(AutoBattler.Contracts.IUnit,AutoBattler.Contracts.IUnit,System.Collections.Generic.IReadOnlyList{AutoBattler.Contracts.IUnit})">
+            <summary>дополнительные удары после атаки владельца.В enemies живые враги</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IAbility.OnDamaged(AutoBattler.Contracts.IUnit,AutoBattler.Contracts.IUnit)">
+            <summary>Дополнительные удары, когда владельца ударили и он выжил</summary>
+            чтобы испольняющий код не мог изменить список, а только прочитать
+        </member>
+        <member name="T:AutoBattler.Contracts.IBattleRenderer">
+            <summary>Показывает игру на экране. Логики внутри нет.</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IBattleRenderer.ShowLevelIntro(AutoBattler.Contracts.LevelInfo,AutoBattler.Contracts.PlayerStatus,AutoBattler.Contracts.PlayerStatus)">
+            <summary>Уровень и здоровье игроков.</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IBattleRenderer.ShowRoster(AutoBattler.Contracts.PlayerStatus,System.Collections.Generic.IReadOnlyList{AutoBattler.Contracts.UnitSnapshot},AutoBattler.Contracts.PlayerStatus,System.Collections.Generic.IReadOnlyList{AutoBattler.Contracts.UnitSnapshot})">
+            <summary>Отряды перед боем.</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IBattleRenderer.ShowAttack(AutoBattler.Contracts.AttackEvent)">
+            <summary>Одна атака.</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IBattleRenderer.ShowBattleResult(AutoBattler.Contracts.BattleResult,AutoBattler.Contracts.PlayerStatus,AutoBattler.Contracts.PlayerStatus,System.Int32)">
+            <summary>Итог боя. Здоровье уже обновлено, healthLost: сколько потерял проигравший.</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IBattleRenderer.ShowGameOver(AutoBattler.Contracts.GameOutcome)">
+            <summary>Итог игры.</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.IBattleService">
+            <summary>Проводит бой. На экран ничего не выводит.</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IBattleService.Fight(System.Collections.Generic.IReadOnlyList{AutoBattler.Contracts.IUnit},System.Collections.Generic.IReadOnlyList{AutoBattler.Contracts.IUnit})">
+            <summary>Проводит бой двух отрядов.</summary>
+            <exception cref="T:System.ArgumentException">Отряд пустой или в нём есть мёртвые.</exception>
+        </member>
+        <member name="T:AutoBattler.Contracts.ICardProvider">
+            <summary>Источник карт (cards.json)</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.ICardProvider.GetById(System.String)">
+            <exception cref="T:System.Collections.Generic.KeyNotFoundException">такой карты нет</exception>
+        </member>
+        <member name="M:AutoBattler.Contracts.ICardProvider.GetAvailableFor(AutoBattler.Contracts.LevelInfo)">
+            <summary>карты доступные на уровне</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.IDeck">
+            <summary>колода игрока</summary>
+        </member>
+        <member name="P:AutoBattler.Contracts.IDeck.Capacity">
+            <summary>максимальное количество карт в колоде</summary>
+        </member>
+        <member name="P:AutoBattler.Contracts.IDeck.Count">
+            <summary>текущее количество карт в колоде</summary>
+        </member>
+        <member name="P:AutoBattler.Contracts.IDeck.IsFull">
+            <summary>показывает заполнена ли колода</summary>
+        </member>
+        <member name="P:AutoBattler.Contracts.IDeck.Cards">
+            <summary>список карт в колоде</summary>
+        </member>
+        <member name="P:AutoBattler.Contracts.IDeck.CardIds">
+            <summary>id карт по порядку для сохранения</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IDeck.Add(AutoBattler.Contracts.Card)">
+            <summary>добавляет карту в колоду</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IDeck.Remove(System.String)">
+            <summary>удаляет одну карту по id</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IDeck.Clear">
+            <summary>удаляет все карты из колоды</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IDeck.Resize(System.Int32)">
+            <summary>изменяет вместимость колоды</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IDeck.CreateSquad">
+            <summary>создаёт бойцов, по одному на каждую карту</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.IDeckFactory">
+            <summary>создаёт колоды</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IDeckFactory.Create(System.Int32)">
+            <summary>пустая колода</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IDeckFactory.Restore(System.Int32,System.Collections.Generic.IEnumerable{System.String})">
+            <summary>собирает колоду по списку id карт (для загрузки сохранения)</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.ILevelProvider">
+            <summary>источник уровней (levels.json)</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.ILevelProvider.GetAll">
+            <summary>все уровни по порядку</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.ILevelProvider.GetNext(System.Int32)">
+            <summary>Следующий уровень или null, если этот последний</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.ISaveService">
+            <summary>Сохранение и загрузка игры.</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.ISaveService.Load">
+            <summary>Загружает сохранение.</summary>
+            <exception cref="T:AutoBattler.Contracts.SaveDataException">Файла нет, он повреждён или другой версии.</exception>
+        </member>
+        <member name="T:AutoBattler.Contracts.ISquadSelector">
+            <summary>выбор отряда игроком</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.ISquadSelector.EditDeck(System.String,AutoBattler.Contracts.IDeck,System.Collections.Generic.IReadOnlyList{AutoBattler.Contracts.Card})">
+            <summary>игрок собирает отряд. Метод заканчивается, когда отряд полный и игрок подтвердил</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.IUnit">
+            <summary>боец в бою</summary>
+        </member>
+        <member name="P:AutoBattler.Contracts.IUnit.Ability">
+            <summary>способность бойца</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.IUnit.TakeDamage(System.Int32)">
+            <summary>Получает урон, здоровье не ниже 0</summary>
+            <returns>Сколько урона реально получено</returns>
+            <exception cref="T:System.ArgumentOutOfRangeException">Урон меньше 0</exception>
+        </member>
+        <member name="M:AutoBattler.Contracts.IUnit.ToSnapshot">
+            <summary>копия состояния бойца</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.BattleSide">
+            <summary>сторона в бою</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.AttackKind">
+            <summary>тип атаки</summary>
+        </member>
+        <member name="F:AutoBattler.Contracts.AttackKind.Normal">
+            <summary>обычная атака</summary>
+        </member>
+        <member name="F:AutoBattler.Contracts.AttackKind.AbilityStrike">
+            <summary>удар от способности, например всплеск или шипы</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.Card">
+            <summary>карта из cards.json</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.Card.#ctor(System.String,System.String,System.Int32,System.Int32,AutoBattler.Contracts.AbilityData)">
+            <summary>карта из cards.json</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.AbilityData">
+            <summary>способность карты: тип и сила</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.AbilityData.#ctor(System.String,System.Int32)">
+            <summary>способность карты: тип и сила</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.AbilityStrike">
+            <summary>удар от способности: цель и величина урона</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.AbilityStrike.#ctor(AutoBattler.Contracts.IUnit,System.Int32)">
+            <summary>удар от способности: цель и величина урона</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.LevelInfo">
+            <summary>уровень из levels.json. пустой AvailableCardIds означает, что разрешены все карты</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.LevelInfo.#ctor(System.Int32,System.String,System.Int32,System.Int32,System.Int32,System.Collections.Generic.IReadOnlyList{System.String})">
+            <summary>уровень из levels.json. пустой AvailableCardIds означает, что разрешены все карты</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.UnitSnapshot">
+            <summary>копия состояния бойца в определённый момент боя</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.UnitSnapshot.#ctor(System.Int32,System.String,System.Int32,System.Int32,System.Int32,System.String)">
+            <summary>копия состояния бойца в определённый момент боя</summary>
+        </member>
+        <member name="P:AutoBattler.Contracts.UnitSnapshot.IsAlive">
+            <summary>проверяет, жив ли боец</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.AttackEvent">
+            <summary>событие атаки в журнале боя. цель содержит состояние после удара</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.AttackEvent.#ctor(System.Int32,AutoBattler.Contracts.BattleSide,AutoBattler.Contracts.UnitSnapshot,AutoBattler.Contracts.UnitSnapshot,System.Int32,AutoBattler.Contracts.AttackKind,System.Collections.Generic.IReadOnlyList{System.String})">
+            <summary>событие атаки в журнале боя. цель содержит состояние после удара</summary>
+        </member>
+        <member name="P:AutoBattler.Contracts.AttackEvent.TargetSide">
+            <summary>определяет сторону, которую атаковали</summary>
+        </member>
+        <member name="P:AutoBattler.Contracts.AttackEvent.TargetDied">
+            <summary>проверяет, погибла ли цель</summary>
+        </member>
+        <member name="P:AutoBattler.Contracts.AttackEvent.Triggered">
+            <summary>возвращает названия сработавших способностей</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.BattleResult">
+            <summary>результат боя</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.BattleResult.#ctor(AutoBattler.Contracts.BattleSide,System.Collections.Generic.IReadOnlyList{AutoBattler.Contracts.UnitSnapshot},System.Collections.Generic.IReadOnlyList{AutoBattler.Contracts.UnitSnapshot},System.Collections.Generic.IReadOnlyList{AutoBattler.Contracts.AttackEvent})">
+            <summary>результат боя</summary>
+        </member>
+        <member name="P:AutoBattler.Contracts.BattleResult.Loser">
+            <summary>определяет проигравшую сторону</summary>
+        </member>
+        <member name="P:AutoBattler.Contracts.BattleResult.WinnerSurvivors">
+            <summary>возвращает выживших победителя</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.PlayerStatus">
+            <summary>имя и здоровье игрока для отображения</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.PlayerStatus.#ctor(System.String,System.Int32)">
+            <summary>имя и здоровье игрока для отображения</summary>
+        </member>
+        <member name="T:AutoBattler.Contracts.GameOutcome">
+            <summary>итог игры. если WinnerName равен null, значит ничья</summary>
+        </member>
+        <member name="M:AutoBattler.Contracts.GameOutcome.#ctor(AutoBattler.Contracts.PlayerStatus,AutoBattler.Contracts.PlayerStatus,System.String)">
+            <summary>итог игры. если WinnerName равен null, значит ничья</summary>
+        </member>
+        <member name="P:AutoBattler.Contracts.GameOutcome.IsDraw">
+            <summary>проверяет, закончилась ли игра ничьей</summary>
+        </member>
+    </members>
+</doc>
